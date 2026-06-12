@@ -1,0 +1,21 @@
+services:
+  # Ollama - local LLM server
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+
+  # Pull a model on first run
+  ollama-setup:
+    image: ollama/ollama:latest
+    depends_on:
+      - ollama
+    entrypoint: ["sh", "-c", "ollama pull llama3.2"]
+    profiles:
+      - setup
+
+volumes:
+  ollama_data:
