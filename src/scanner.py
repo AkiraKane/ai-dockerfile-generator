@@ -218,7 +218,7 @@ def scan_repo(repo_path: str) -> RepoInfo:
     info.tree = build_tree(root)
 
     # Read dependency files content
-    dep_files = ["requirements.txt", "package.json", "go.mod", "Cargo.tomt",
+    dep_files = ["requirements.txt", "package.json", "go.mod", "Cargo.toml",
                  "pom.xml", "build.gradle", "Gemfile", "composer.json", "pyproject.toml"]
     for dep_file in dep_files:
         dep_path = root / dep_file
